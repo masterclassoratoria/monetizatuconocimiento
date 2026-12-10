@@ -166,7 +166,7 @@ const LS={get(k){try{const r=localStorage.getItem(k);return r?JSON.parse(r):null
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1900)}
 function download(name,text,type){const b=new Blob([text],{type:(type||"text/plain")+";charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
 const HITOS=[["producto","Producto digital creado"],["perfil","Perfil profesional optimizado"],["publicaciones","Primeras 10 publicaciones realizadas"],["landing","Landing page publicada"],["cobro","Medio de cobro probado"],["campana","Campaña activa"]];
-const CANALES=["WhatsApp","Hotmart","Skool","Instagram","Facebook","TikTok","Presencial","Otro"];
+const CANALES=["WhatsApp","Hotmart","Instagram","Facebook","TikTok","Presencial","Otro"];
 const href=id=>"clase-"+id.replace(".","-")+".html";
 function st(id,ncrit){const d=LS.get("mtc.t."+id);if(!d)return 0;const c=(d._crit||[]).filter(Boolean).length;if(c>=ncrit)return 2;return Object.keys(d).some(k=>!k.startsWith("_"))||d._final?1:0}
 function render(){const P=LS.get("mtc.perfil")||{nombre:""},V=LS.get("mtc.ventas")||[],Hh=LS.get("mtc.hitos")||{};
